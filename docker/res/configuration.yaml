@@ -1,0 +1,33 @@
+service:
+  host: ""
+  port: 9093
+  grpcPort: 9091
+  openMsg: "Car Pooling Server Started!"
+
+
+log:
+  level: debug # debug, info, warn, error
+  output: file # console, file
+  file:
+    path: "logs/car-pooling.log"
+    maxSize: 1 # MB
+    maxBackups: 3 # number of backups files
+    maxAge: 7 # days
+    compress: false
+
+database:
+  type: "postgres"
+  host: "172.29.0.1"
+  port: "5439"
+  username: "postgres"
+  password: "postgres"
+  database: "car_pooling_db"
+
+authentication:
+  enabled: true
+  jwksUrl: "http://identity.dev.aida-labs.it/.well-known/jwks"
+  usernameClaim: "name"
+  tenantClaim: "owner"
+  rolesClaim: "roles"
+  skipUrls: ["/health", "/swagger", "/api/v1/gtfs"]
+

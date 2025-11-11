@@ -1,0 +1,46 @@
+syntax = "proto3";
+
+package pb;
+
+option go_package = "internal/pb";
+
+// dependencies
+import "google/api/annotations.proto";
+
+// dtos
+import "dtos/responses.proto";
+import "dtos/vehicle.proto";
+
+service VehicleService {
+    // POST
+    rpc AddUserVehicle (AddVehicleRequest) returns (VehicleResponse) {
+        option (google.api.http) = {
+            post: "/api/v1/vehicle"
+            body: "*"
+        };
+    }
+    // GET
+    rpc GetUserVehicle (GetVehicleRequest) returns (VehicleResponse) {
+        option (google.api.http) = {
+            get: "/api/v1/vehicle/{id}"
+        };
+    }
+    rpc GetUserVehicles (GetVehiclesRequest) returns (MultiVehicleResponse) {
+        option (google.api.http) = {
+            get: "/api/v1/vehicle"
+        };
+    }
+    // PUT
+    rpc UpdateUserVehicle (UpdateVehicleRequest) returns (VehicleResponse) {
+        option (google.api.http) = {
+            put: "/api/v1/vehicle"
+            body: "*"
+        };
+    }
+    // DELETE
+    rpc DeleteUserVehicle (DeleteVehicleRequest) returns (VehicleShortResponse) {
+        option (google.api.http) = {
+            delete: "/api/v1/vehicle/{id}"
+        };
+    }
+}

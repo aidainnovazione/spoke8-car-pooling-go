@@ -1,0 +1,11 @@
+cmd/logs/
+**__debug**
+
+# goreleaser build
+dist/
+
+# integration tests
+.postgres/
+
+*.http
+*.txt

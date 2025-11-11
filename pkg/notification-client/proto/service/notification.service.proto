@@ -1,0 +1,29 @@
+syntax = "proto3";
+
+package notification;
+
+option go_package = "pkg/notification-client/pb";
+
+import "google/api/annotations.proto";
+import "google/protobuf/struct.proto";
+
+service NotificationService {
+      rpc SendPushToUser (SendPushRequest) returns (SendPushResponse) {
+        option (google.api.http) = {
+            post: "/api/v1/notification/push"
+            body: "*"
+        };
+    }
+}
+
+message SendPushRequest {
+    string user = 1;
+    string tenant = 2;
+    string title = 3;
+    string body = 4;
+    google.protobuf.Struct data = 5;
+}
+
+message SendPushResponse {
+    bool success = 1;
+}

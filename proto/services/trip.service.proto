@@ -1,0 +1,78 @@
+syntax = "proto3";
+
+package pb;
+
+option go_package = "internal/pb";
+
+// dependencies
+import "google/api/annotations.proto";
+
+// dtos
+import "dtos/trip.proto";
+import "dtos/responses.proto";
+
+
+service TripService {
+    // GET
+    rpc GetTrip (GetTripRequest) returns (TripResponse) {
+        option (google.api.http) = {
+            get: "/api/v1/trip/{id}"
+        };
+    }
+    rpc GetUserTrips (GetUserTripsRequest) returns (MultiTripResponse) {
+        option (google.api.http) = {
+            get: "/api/v1/trip"
+        };
+    }
+    rpc SearchTrip (SearchTripRequest) returns (SearchTripResponse) {
+        option (google.api.http) = {
+            post: "/api/v1/trip/search"
+            body: "*"
+        };
+    }
+
+    // POST
+    rpc AddTrip (AddTripRequest) returns (TripResponse) {
+        option (google.api.http) = {
+            post: "/api/v1/trip"
+            body: "*"
+        };
+    }
+
+    // PUT
+    rpc UpdateTrip (UpdateTripRequest) returns (TripResponse) {
+        option (google.api.http) = {
+            put: "/api/v1/trip"
+            body: "*"
+        };
+    }
+
+    // DELETE
+    rpc DeleteTrip (DeleteTripRequest) returns (TripShortResponse) {
+        option (google.api.http) = {
+            delete: "/api/v1/trip/{id}"
+        };
+    }
+}
+
+// request dtos
+message GetUserTripsRequest {}
+
+message SearchTripRequest {
+    double fromLat = 1;
+    double fromLon = 2;
+    string fromDisplayName = 3;
+    double toLat = 4;
+    double toLon = 5;
+    string toDisplayName = 6;
+    string startAt = 7;
+    int32 passengers = 8;
+}
+
+message GetTripRequest {
+    string id = 1;
+}
+
+message DeleteTripRequest {
+    string id = 1;
+}

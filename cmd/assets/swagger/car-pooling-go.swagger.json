@@ -1,0 +1,1238 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "dtos/book.proto",
+    "version": "version not set"
+  },
+  "tags": [
+    {
+      "name": "BookService"
+    },
+    {
+      "name": "TripService"
+    },
+    {
+      "name": "VehicleService"
+    }
+  ],
+  "consumes": [
+    "application/json"
+  ],
+  "produces": [
+    "application/json"
+  ],
+  "paths": {
+    "/api/v1/book": {
+      "get": {
+        "summary": "GET",
+        "operationId": "BookService_GetPassengerBooks",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/pbMultiBookWithRelationsResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "tags": [
+          "BookService"
+        ]
+      }
+    },
+    "/api/v1/trip": {
+      "get": {
+        "operationId": "TripService_GetUserTrips",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/pbMultiTripResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "tags": [
+          "TripService"
+        ]
+      },
+      "post": {
+        "summary": "POST",
+        "operationId": "TripService_AddTrip",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/pbTripResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/pbAddTripRequest"
+            }
+          }
+        ],
+        "tags": [
+          "TripService"
+        ]
+      },
+      "put": {
+        "summary": "PUT",
+        "operationId": "TripService_UpdateTrip",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/pbTripResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/pbUpdateTripRequest"
+            }
+          }
+        ],
+        "tags": [
+          "TripService"
+        ]
+      }
+    },
+    "/api/v1/trip/book": {
+      "post": {
+        "summary": "POST",
+        "operationId": "BookService_BookTrip",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/pbBookResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/pbBookTripRequest"
+            }
+          }
+        ],
+        "tags": [
+          "BookService"
+        ]
+      }
+    },
+    "/api/v1/trip/book/process": {
+      "post": {
+        "operationId": "BookService_ProcessTripBook",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/pbBookWithRelationsResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/pbProcessTripBookRequest"
+            }
+          }
+        ],
+        "tags": [
+          "BookService"
+        ]
+      }
+    },
+    "/api/v1/trip/search": {
+      "post": {
+        "operationId": "TripService_SearchTrip",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/pbSearchTripResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/pbSearchTripRequest"
+            }
+          }
+        ],
+        "tags": [
+          "TripService"
+        ]
+      }
+    },
+    "/api/v1/trip/{id}": {
+      "get": {
+        "summary": "GET",
+        "operationId": "TripService_GetTrip",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/pbTripResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "TripService"
+        ]
+      },
+      "delete": {
+        "summary": "DELETE",
+        "operationId": "TripService_DeleteTrip",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/pbTripShortResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "TripService"
+        ]
+      }
+    },
+    "/api/v1/trip/{tripId}/book": {
+      "get": {
+        "operationId": "BookService_GetTripBooks",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/pbMultiBookResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "tripId",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "BookService"
+        ]
+      },
+      "delete": {
+        "summary": "DELETE",
+        "operationId": "BookService_DeleteTripBook",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/pbBookResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "tripId",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "BookService"
+        ]
+      }
+    },
+    "/api/v1/trip/{tripId}/book/confirmed": {
+      "get": {
+        "operationId": "BookService_GetConfirmedTripBooks",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/pbMultiBookResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "tripId",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "BookService"
+        ]
+      }
+    },
+    "/api/v1/vehicle": {
+      "get": {
+        "operationId": "VehicleService_GetUserVehicles",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/pbMultiVehicleResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "tags": [
+          "VehicleService"
+        ]
+      },
+      "post": {
+        "summary": "POST",
+        "operationId": "VehicleService_AddUserVehicle",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/pbVehicleResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/pbAddVehicleRequest"
+            }
+          }
+        ],
+        "tags": [
+          "VehicleService"
+        ]
+      },
+      "put": {
+        "summary": "PUT",
+        "operationId": "VehicleService_UpdateUserVehicle",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/pbVehicleResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/pbUpdateVehicleRequest"
+            }
+          }
+        ],
+        "tags": [
+          "VehicleService"
+        ]
+      }
+    },
+    "/api/v1/vehicle/{id}": {
+      "get": {
+        "summary": "GET",
+        "operationId": "VehicleService_GetUserVehicle",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/pbVehicleResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "VehicleService"
+        ]
+      },
+      "delete": {
+        "summary": "DELETE",
+        "operationId": "VehicleService_DeleteUserVehicle",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/pbVehicleShortResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "VehicleService"
+        ]
+      }
+    }
+  },
+  "definitions": {
+    "pbAddTripRequest": {
+      "type": "object",
+      "properties": {
+        "from": {
+          "$ref": "#/definitions/pbLocation"
+        },
+        "to": {
+          "$ref": "#/definitions/pbLocation"
+        },
+        "vehicleId": {
+          "type": "string"
+        },
+        "availableSeats": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "price": {
+          "type": "number",
+          "format": "float"
+        },
+        "intermediateStops": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/pbStop"
+          }
+        },
+        "rules": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "departureDate": {
+          "type": "string",
+          "format": "date-time",
+          "title": "creation/update date tracers"
+        },
+        "arrivalDate": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "pbAddVehicleRequest": {
+      "type": "object",
+      "properties": {
+        "make": {
+          "type": "string"
+        },
+        "model": {
+          "type": "string"
+        },
+        "year": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "color": {
+          "type": "string"
+        },
+        "licensePlate": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        },
+        "seats": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "fuelType": {
+          "type": "string"
+        },
+        "ac": {
+          "type": "boolean"
+        },
+        "photo": {
+          "type": "string"
+        }
+      }
+    },
+    "pbBook": {
+      "type": "object",
+      "properties": {
+        "passenger": {
+          "type": "string"
+        },
+        "tripId": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string",
+          "title": "PENDING, CONFIRMED, CANCELLED"
+        },
+        "bookedSeats": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "startIndex": {
+          "type": "integer",
+          "format": "int32",
+          "title": "to specify the full trip segment of partial"
+        },
+        "endIndex": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "title": "record time tracker"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "pbBookResponse": {
+      "type": "object",
+      "properties": {
+        "message": {
+          "type": "string"
+        },
+        "book": {
+          "$ref": "#/definitions/pbBook"
+        }
+      },
+      "title": "book"
+    },
+    "pbBookTripRequest": {
+      "type": "object",
+      "properties": {
+        "tripId": {
+          "type": "string"
+        },
+        "bookedSeats": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "startIndex": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "endIndex": {
+          "type": "integer",
+          "format": "int32"
+        }
+      }
+    },
+    "pbBookWithRelations": {
+      "type": "object",
+      "properties": {
+        "passenger": {
+          "type": "string"
+        },
+        "trip": {
+          "$ref": "#/definitions/pbTrip"
+        },
+        "status": {
+          "type": "string",
+          "title": "PENDING, CONFIRMED, CANCELLED"
+        },
+        "bookedSeats": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "startIndex": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "endIndex": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "pbBookWithRelationsResponse": {
+      "type": "object",
+      "properties": {
+        "message": {
+          "type": "string"
+        },
+        "book": {
+          "$ref": "#/definitions/pbBookWithRelations"
+        }
+      }
+    },
+    "pbLocation": {
+      "type": "object",
+      "properties": {
+        "lat": {
+          "type": "number",
+          "format": "double"
+        },
+        "lon": {
+          "type": "number",
+          "format": "double"
+        },
+        "displayName": {
+          "type": "string"
+        }
+      }
+    },
+    "pbMultiBookResponse": {
+      "type": "object",
+      "properties": {
+        "message": {
+          "type": "string"
+        },
+        "books": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/pbBook"
+          }
+        }
+      }
+    },
+    "pbMultiBookWithRelationsResponse": {
+      "type": "object",
+      "properties": {
+        "message": {
+          "type": "string"
+        },
+        "books": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/pbBookWithRelations"
+          }
+        }
+      }
+    },
+    "pbMultiTripResponse": {
+      "type": "object",
+      "properties": {
+        "message": {
+          "type": "string"
+        },
+        "trips": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/pbTrip"
+          }
+        }
+      }
+    },
+    "pbMultiVehicleResponse": {
+      "type": "object",
+      "properties": {
+        "message": {
+          "type": "string"
+        },
+        "vehicles": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/pbVehicle"
+          }
+        }
+      },
+      "title": "vehicle"
+    },
+    "pbProcessTripBookRequest": {
+      "type": "object",
+      "properties": {
+        "tripId": {
+          "type": "string"
+        },
+        "passengerId": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        }
+      }
+    },
+    "pbSearchTripRequest": {
+      "type": "object",
+      "properties": {
+        "fromLat": {
+          "type": "number",
+          "format": "double"
+        },
+        "fromLon": {
+          "type": "number",
+          "format": "double"
+        },
+        "fromDisplayName": {
+          "type": "string"
+        },
+        "toLat": {
+          "type": "number",
+          "format": "double"
+        },
+        "toLon": {
+          "type": "number",
+          "format": "double"
+        },
+        "toDisplayName": {
+          "type": "string"
+        },
+        "startAt": {
+          "type": "string"
+        },
+        "passengers": {
+          "type": "integer",
+          "format": "int32"
+        }
+      }
+    },
+    "pbSearchTripResponse": {
+      "type": "object",
+      "properties": {
+        "message": {
+          "type": "string"
+        },
+        "trips": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/pbSearchTripResponsePayload"
+          }
+        }
+      }
+    },
+    "pbSearchTripResponsePayload": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "from": {
+          "$ref": "#/definitions/pbLocation"
+        },
+        "to": {
+          "$ref": "#/definitions/pbLocation"
+        },
+        "departureDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "arrivalDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "status": {
+          "type": "string"
+        },
+        "driver": {
+          "type": "string"
+        },
+        "vehicle": {
+          "$ref": "#/definitions/pbVehicle"
+        },
+        "availableSeats": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "remainingSeats": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "price": {
+          "type": "number",
+          "format": "float"
+        },
+        "intermediateStops": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/pbStop"
+          }
+        },
+        "matchedFromStop": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "matchedToStop": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "rules": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "title": "creation/update date tracers"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "pbStop": {
+      "type": "object",
+      "properties": {
+        "location": {
+          "$ref": "#/definitions/pbLocation",
+          "title": "coords"
+        },
+        "arrivalDateTime": {
+          "type": "string",
+          "format": "date-time",
+          "title": "arrival"
+        },
+        "arrivalDelay": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "departureDateTime": {
+          "type": "string",
+          "format": "date-time",
+          "title": "departure"
+        },
+        "departureDelay": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "stopSequence": {
+          "type": "integer",
+          "format": "int32",
+          "title": "order"
+        }
+      }
+    },
+    "pbTrip": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "from": {
+          "$ref": "#/definitions/pbLocation"
+        },
+        "to": {
+          "$ref": "#/definitions/pbLocation"
+        },
+        "departureDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "arrivalDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "status": {
+          "type": "string"
+        },
+        "driver": {
+          "type": "string"
+        },
+        "vehicle": {
+          "$ref": "#/definitions/pbVehicle"
+        },
+        "availableSeats": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "price": {
+          "type": "number",
+          "format": "float"
+        },
+        "intermediateStops": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/pbStop"
+          }
+        },
+        "rules": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "title": "creation/update date tracers"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "pbTripResponse": {
+      "type": "object",
+      "properties": {
+        "message": {
+          "type": "string"
+        },
+        "trip": {
+          "$ref": "#/definitions/pbTrip"
+        }
+      },
+      "title": "trip"
+    },
+    "pbTripShortResponse": {
+      "type": "object",
+      "properties": {
+        "message": {
+          "type": "string"
+        },
+        "tripId": {
+          "type": "string"
+        }
+      }
+    },
+    "pbUpdateTripRequest": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "from": {
+          "$ref": "#/definitions/pbLocation"
+        },
+        "to": {
+          "$ref": "#/definitions/pbLocation"
+        },
+        "status": {
+          "type": "string"
+        },
+        "vehicleId": {
+          "type": "string"
+        },
+        "availableSeats": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "price": {
+          "type": "number",
+          "format": "float"
+        },
+        "intermediateStops": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/pbStop"
+          }
+        },
+        "rules": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "departureDate": {
+          "type": "string",
+          "format": "date-time",
+          "title": "creation/update date tracers"
+        },
+        "arrivalDate": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "pbUpdateVehicleRequest": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "make": {
+          "type": "string"
+        },
+        "model": {
+          "type": "string"
+        },
+        "year": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "color": {
+          "type": "string"
+        },
+        "licensePlate": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        },
+        "seats": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "fuelType": {
+          "type": "string"
+        },
+        "ac": {
+          "type": "boolean"
+        },
+        "photo": {
+          "type": "string"
+        }
+      }
+    },
+    "pbVehicle": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "make": {
+          "type": "string"
+        },
+        "model": {
+          "type": "string"
+        },
+        "year": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "color": {
+          "type": "string"
+        },
+        "licensePlate": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        },
+        "seats": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "fuelType": {
+          "type": "string"
+        },
+        "ac": {
+          "type": "boolean"
+        },
+        "photo": {
+          "type": "string"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "pbVehicleResponse": {
+      "type": "object",
+      "properties": {
+        "message": {
+          "type": "string"
+        },
+        "vehicle": {
+          "$ref": "#/definitions/pbVehicle"
+        }
+      }
+    },
+    "pbVehicleShortResponse": {
+      "type": "object",
+      "properties": {
+        "message": {
+          "type": "string"
+        },
+        "vehicleId": {
+          "type": "string"
+        }
+      }
+    },
+    "protobufAny": {
+      "type": "object",
+      "properties": {
+        "@type": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": {}
+    },
+    "rpcStatus": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "message": {
+          "type": "string"
+        },
+        "details": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/protobufAny"
+          }
+        }
+      }
+    }
+  }
+}

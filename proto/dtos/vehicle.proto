@@ -1,0 +1,63 @@
+syntax = "proto3";
+
+package pb;
+
+option go_package = "internal/pb";
+
+// dependencies
+import "google/protobuf/timestamp.proto";
+
+message Vehicle {
+    string id = 1;
+    string make = 2;
+    string model = 3;
+    int32 year = 4;
+    string color = 5;
+    string licensePlate = 6;
+    string type = 7;
+    int32 seats = 8;
+    string fuelType = 9;
+    bool ac = 10;
+    string photo = 11;
+    
+    google.protobuf.Timestamp updatedAt = 12;
+    google.protobuf.Timestamp createdAt = 13;
+}
+
+message AddVehicleRequest {
+    string make = 1;
+    string model = 2;
+    int32 year = 3;
+    string color = 4;
+    string licensePlate = 5;
+    string type = 6;
+    int32 seats = 7;
+    string fuelType = 8;
+    bool ac = 9;
+    string photo = 10;
+}
+
+message UpdateVehicleRequest {
+    string id = 1;
+    optional string make = 2;
+    optional string model = 3;
+    optional int32 year = 4;
+    optional string color = 5;
+    optional string licensePlate = 6;
+    optional string type = 7;
+    optional int32 seats = 8;
+    optional string fuelType = 9;
+    optional bool ac = 10;
+    optional string photo = 11;
+}
+
+message GetVehicleRequest {
+    string id = 1;
+}
+
+message GetVehiclesRequest {
+}
+
+message DeleteVehicleRequest {
+    string id = 1;
+}

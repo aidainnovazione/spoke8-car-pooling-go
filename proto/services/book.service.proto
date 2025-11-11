@@ -1,0 +1,82 @@
+syntax = "proto3";
+
+package pb;
+
+option go_package = "internal/pb";
+
+// dependencies
+import "google/api/annotations.proto";
+
+// dtos
+import "dtos/responses.proto";
+
+
+service BookService {
+    // POST
+    rpc BookTrip (BookTripRequest) returns (BookResponse) {
+        option (google.api.http) = {
+            post: "/api/v1/trip/book"
+            body: "*"
+        };
+    }
+    rpc ProcessTripBook (ProcessTripBookRequest) returns (BookWithRelationsResponse) {
+        option (google.api.http) = {
+            post: "/api/v1/trip/book/process"
+            body: "*"
+        };
+    }
+
+    // GET
+    rpc GetPassengerBooks (GetPassengerBooksRequest) returns (MultiBookWithRelationsResponse) {
+        option (google.api.http) = {
+            get: "/api/v1/book"
+        };
+    }
+
+    rpc GetTripBooks (GetTripBooksRequest) returns (MultiBookResponse) {
+        option (google.api.http) = {
+            get: "/api/v1/trip/{trip_id}/book"
+        };
+    }
+
+    rpc GetConfirmedTripBooks (GetConfirmedTripBooksRequest) returns (MultiBookResponse) {
+        option (google.api.http) = {
+            get: "/api/v1/trip/{trip_id}/book/confirmed"
+        };
+    }
+
+    // DELETE
+    rpc DeleteTripBook (DeleteTripBookRequest) returns (BookResponse) {
+        option (google.api.http) = {
+            delete: "/api/v1/trip/{trip_id}/book"
+        };
+    }
+}
+
+// request dtos
+message GetPassengerBooksRequest {
+}
+
+message GetTripBooksRequest {
+    string trip_id = 1;
+}
+
+message GetConfirmedTripBooksRequest {
+    string trip_id = 1;
+}
+
+message DeleteTripBookRequest {
+    string trip_id = 1;
+}
+
+message BookTripRequest {
+    string trip_id = 1;
+    int32 booked_seats = 2;
+    int32 start_index = 3;
+    int32 end_index = 4;}
+
+message ProcessTripBookRequest {
+    string trip_id = 1;
+    string passenger_id = 2;
+    string status = 3;
+}

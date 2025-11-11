@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+package notification;
+
+option go_package = "pkg/notification-client/pb";
+
+import "google/protobuf/timestamp.proto";
+import "google/protobuf/struct.proto";
+
+message Notification {
+  int64 id = 1;
+  string user = 2;
+  string tenant = 3;
+  string title = 4;
+  string body = 5;
+  google.protobuf.Struct data = 6;
+  bool is_read = 7;
+  google.protobuf.Timestamp created_at = 8;
+}

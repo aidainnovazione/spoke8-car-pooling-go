@@ -1,0 +1,104 @@
+syntax = "proto3";
+
+package pb;
+
+option go_package = "internal/pb";
+
+// dependencies
+import "google/protobuf/timestamp.proto";
+
+// dtos
+import "dtos/vehicle.proto";
+
+message Trip {
+    string id = 1;
+    Location from = 2;
+    Location to = 3;
+    google.protobuf.Timestamp departureDate = 4;
+    google.protobuf.Timestamp arrivalDate = 5;
+    string status = 6;
+    string driver = 7;
+    pb.Vehicle vehicle = 8;
+    int32 availableSeats = 9;
+    float price = 10;
+    repeated Stop intermediateStops = 11;
+    repeated string rules = 12;
+
+    // creation/update date tracers
+    google.protobuf.Timestamp createdAt = 13;
+    google.protobuf.Timestamp updatedAt = 14;
+}
+
+message AddTripRequest {
+    Location from = 1;
+    Location to = 2;
+    string vehicleId = 3;
+    int32 availableSeats = 4;
+    float price = 5;
+    repeated Stop intermediateStops = 6;
+    repeated string rules = 7;
+
+    // creation/update date tracers
+    google.protobuf.Timestamp departureDate = 8;
+    google.protobuf.Timestamp arrivalDate = 9;
+}
+
+message UpdateTripRequest {
+    string id = 1;
+    optional Location from = 2;
+    optional Location to = 3;
+    optional string status = 4;
+    optional string vehicleId = 5;
+    optional int32 availableSeats = 6;
+    optional float price = 7;
+    repeated Stop intermediateStops = 8;
+    repeated string rules = 9;
+
+    // creation/update date tracers
+    google.protobuf.Timestamp departureDate = 10;
+    google.protobuf.Timestamp arrivalDate = 11;
+}
+
+message SearchTripResponsePayload {
+    string id = 1;
+    Location from = 2;
+    Location to = 3;
+    google.protobuf.Timestamp departureDate = 4;
+    google.protobuf.Timestamp arrivalDate = 5;
+    string status = 6;
+    string driver = 7;
+    pb.Vehicle vehicle = 8;
+    int32 availableSeats = 9;
+    int32 remainingSeats = 10;
+    float price = 11;
+    repeated Stop intermediateStops = 12;
+    int32 matchedFromStop = 13;
+    int32 matchedToStop = 14;
+    repeated string rules = 15;
+
+    // creation/update date tracers
+    google.protobuf.Timestamp createdAt = 16;
+    google.protobuf.Timestamp updatedAt = 17;
+}
+
+message Location {
+    double lat = 1;
+    double lon = 2;
+    string displayName = 3;
+}
+
+message Stop {
+    // coords
+    Location location = 1;
+
+    // arrival
+	google.protobuf.Timestamp arrivalDateTime = 2;
+	int32 arrivalDelay = 3;
+
+	// departure
+	google.protobuf.Timestamp departureDateTime = 4;
+	int32 departureDelay = 5;
+
+	// order
+	int32 stopSequence = 6;
+}

@@ -1,0 +1,37 @@
+syntax = "proto3";
+
+package pb;
+
+option go_package = "internal/pb";
+
+// dependencies
+import "google/protobuf/timestamp.proto";
+
+// dtos
+import "dtos/trip.proto";
+
+message BookWithRelations {
+    string passenger = 1;
+    pb.Trip trip = 2;
+    string status = 3; // PENDING, CONFIRMED, CANCELLED
+    int32 bookedSeats = 4;
+    int32 startIndex = 5;
+    int32 endIndex = 6;
+    google.protobuf.Timestamp createdAt = 7;
+    google.protobuf.Timestamp updatedAt = 8;
+}
+
+message Book {
+    string passenger = 1;
+    string tripId = 2;
+    string status = 3; // PENDING, CONFIRMED, CANCELLED
+    int32 bookedSeats = 4;
+
+    // to specify the full trip segment of partial
+    int32 startIndex = 5;
+    int32 endIndex = 6;
+
+    // record time tracker
+    google.protobuf.Timestamp createdAt = 7;
+    google.protobuf.Timestamp updatedAt = 8;
+}

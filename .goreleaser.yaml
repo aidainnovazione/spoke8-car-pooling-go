@@ -1,0 +1,56 @@
+# yaml-language-server: $schema=https://goreleaser.com/static/schema.json
+
+# This is an example .goreleaser.yml file with some sensible defaults.
+# Make sure to check the documentation at https://goreleaser.com
+dist: dist
+before:
+  hooks:
+    # You may remove this if you don't use go modules.
+    - go mod tidy
+builds:
+  - id: "car-pooling"
+    main: ./cmd/
+    binary: car-pooling
+    env:
+      - CGO_ENABLED=0
+      - GO111MODULE=on
+    ldflags:
+      - -X portal-go.Version={{.Version}}
+    flags:
+      - -trimpath
+      - -mod=readonly
+    goos:
+      - linux
+      - windows
+    goarch:
+      - amd64
+
+checksum:
+  name_template: "checksums.txt"
+snapshot:
+  name_template: "{{ .Version }}-SNAPSHOT-{{.ShortCommit}}"
+changelog:
+  sort: asc
+  filters:
+    exclude:
+      - "^docs:"
+      - "^test:"
+
+dockers:
+  - id: car-pooling
+    goos: linux
+    goarch: amd64
+    dockerfile: docker/Dockerfile
+    ids:
+      - car-pooling
+    extra_files:
+      - docker/res
+    skip_push: false
+    push_flags:
+      - --tls-verify=false
+    image_templates:
+      - ai-artifactory.westeurope.cloudapp.azure.com:{{ if not (contains .Version "dev") }}18081{{else}}18080{{end}}/maas/car-pooling:{{ .Version }}
+  
+release:
+  mode: keep-existing
+  disable: true

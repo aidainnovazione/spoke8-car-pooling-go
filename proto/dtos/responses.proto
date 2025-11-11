@@ -1,0 +1,77 @@
+syntax = "proto3";
+
+package pb;
+
+option go_package = "internal/pb";
+
+// dtos
+import "dtos/book.proto";
+import "dtos/trip.proto";
+import "dtos/vehicle.proto";
+
+message BaseResponse {
+    string message = 1;
+}
+
+// trip
+message TripResponse {
+    string message = 1;
+    pb.Trip trip = 2;
+}
+
+message MultiTripResponse {
+    string message = 1;
+    repeated pb.Trip trips = 2;
+}
+
+message TripShortResponse {
+    string message = 1;
+    string tripId = 2;
+}
+
+message SearchTripResponse {
+    string message = 1;
+    repeated pb.SearchTripResponsePayload trips = 2;
+}
+
+// vehicle
+message MultiVehicleResponse {
+    string message = 1;
+    repeated pb.Vehicle vehicles = 2;
+}
+
+message VehicleResponse {
+    string message = 1;
+    pb.Vehicle vehicle = 2;
+}
+
+message VehicleShortResponse {
+    string message = 1;
+    string vehicleId = 2;
+}
+
+// book
+message BookResponse {
+    string message = 1;
+    pb.Book book = 2;
+}
+
+message MultiBookWithRelationsResponse {
+    string message = 1;
+    repeated pb.BookWithRelations books = 2;
+}
+
+message MultiBookResponse {
+    string message = 1;
+    repeated pb.Book books = 2;
+}
+
+message BookWithRelationsResponse {
+    string message = 1;
+    pb.BookWithRelations book = 2;
+}
+
+// gtfs
+message GtfsFeedResponse {
+    bytes feed = 1;
+}
